@@ -5,6 +5,7 @@ module WebDocBuilderFromFileHelper
   # Send script as multipart file to `/docbuilder/from-file`
   # @param script_file [String] path to script file
   # @param token [String, nil] jwt token sent as `token` form field,
+  #   by default it is generated with `operation: docbuilder` claim
   # @param form_fields [Hash] additional form fields (e.g. `params`)
   # @return [Hash] parsed json response from server
   def build_from_file_raw(script_file, token: from_file_token, **form_fields)
@@ -34,6 +35,6 @@ module WebDocBuilderFromFileHelper
   # @param key [String] jwt secret
   # @return [String] jwt token for `/docbuilder/from-file`
   def from_file_token(key: @jwt_key, **claims)
-    JWT.encode(claims, key)
+    JWT.encode({ operation: 'docbuilder' }.merge(claims), key)
   end
 end

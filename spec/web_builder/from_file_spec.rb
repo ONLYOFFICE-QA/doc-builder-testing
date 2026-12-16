@@ -49,6 +49,11 @@ describe 'Web builder | /docbuilder/from-file' do
       expect(builder.build_from_file_raw(docx_script, token: token)).to eq('error' => -8)
     end
 
+    it 'returns invalid token error for token without operation claim' do
+      token = JWT.encode({ payload: {} }, 'doc-linux')
+      expect(builder.build_from_file_raw(docx_script, token: token)).to eq('error' => -8)
+    end
+
     it 'returns unknown error without file' do
       expect(builder.build_from_file_raw(nil)).to eq('error' => -1)
     end
