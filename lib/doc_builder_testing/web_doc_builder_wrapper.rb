@@ -6,11 +6,22 @@ require 'jwt'
 require 'net/http'
 require_relative 'doc_builder_helper'
 require_relative 'doc_builder_wrapper/doc_builder_version_helper'
+require_relative 'web_doc_builder_wrapper/from_file_helper'
 
 # Class for working with documentbuilder
 class WebDocBuilderWrapper
   include DocBuilderHelper
   include DocBuilderVersionHelper
+  include WebDocBuilderFromFileHelper
+
+  # [Hash] web builder error codes and descriptions
+  WEBBUILDER_ERRORS = { '-1': 'Unknown error.',
+                        '-2': 'Generation timeout error.',
+                        '-3': 'Document generation error.',
+                        '-4': 'Error while downloading the document file to be generated.',
+                        '-6': 'Error while accessing the document generation result database.',
+                        '-7': 'Input error.',
+                        '-8': 'Invalid token.' }.freeze
 
   attr_reader :uri
 
@@ -120,18 +131,20 @@ class WebDocBuilderWrapper
   # @param response [Net::HTTPResponse] response to check error
   # @return [nil]
   def check_response_for_errors(response)
-    webbuilder_errors = { '-1': 'Unknown error.',
-                          '-2':	'Generation timeout error.',
-                          '-3':	'Document generation error.',
-                          '-4':	'Error while downloading the document file to be generated.',
-                          '-6':	'Error while accessing the document generation result database.',
-                          '-7':	'Input error.',
-                          '-8':	'Invalid token.' }
     raise WebDocBuilderError, response unless response.code == '200'
 
-    webbuilder_errors.each do |key, value|
+    WEBBUILDER_ERRORS.each do |key, value|
       raise WebDocBuilderError, value if response.body.include?("\"error\":#{key}")
     end
     raise EmptyUrlsInWebBuilderResponse, response if JSON.parse(response.body)['urls'].empty?
+  end
+
+  # Raise errors if parsed json response somehow wrong
+  # @param response [Hash] parsed response
+  # @return [nil]
+  def check_response_body_for_errors(response)
+    error = response['error']
+    raise WebDocBuilderError, WEBBUILDER_ERRORS.fetch(error.to_s.to_sym, response.to_s) if error
+    raise EmptyUrlsInWebBuilderResponse, response.to_s if response['urls'].nil? || response['urls'].empty?
   end
 end
