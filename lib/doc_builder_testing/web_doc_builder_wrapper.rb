@@ -125,6 +125,7 @@ class WebDocBuilderWrapper
                           '-3':	'Document generation error.',
                           '-4':	'Error while downloading the document file to be generated.',
                           '-6':	'Error while accessing the document generation result database.',
+                          '-7':	'Input error.',
                           '-8':	'Invalid token.' }
     raise WebDocBuilderError, response unless response.code == '200'
 

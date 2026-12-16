@@ -2,8 +2,8 @@
 
 set -e  # Exit immediately if a command exits with non-zero status
 
-URL='https://s3.eu-west-1.amazonaws.com/repo-doc-onlyoffice-com/builder/linux/generic/onlyoffice-documentbuilder-10.0.3-26-x86_64.tar.xz'
-SHA256='bce859b67ff20a47adef3543f5b6bf7bf1fe0a6160b7df0ef9e19d98f57cd1d3'
+URL='https://s3.eu-west-1.amazonaws.com/repo-doc-onlyoffice-com/builder/linux/generic/onlyoffice-documentbuilder-10.0.5-56-x86_64.tar.xz'
+SHA256='a88d19e125b17647454239e53d2741dc63360b93c881b71a601add14cfcfe977'
 
 DOWNLOADED_FILE=$(basename "$URL")
 
