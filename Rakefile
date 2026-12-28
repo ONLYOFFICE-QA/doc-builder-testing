@@ -15,8 +15,8 @@ end
 desc 'run parallel_rspec on builder in documentserver'
 task :web do
   ENV['BUILDER_PLATFORM'] = 'WEB'
-  server = WebDocBuilderWrapper.new(documentserver_path: 'https://doc-linux.teamlab.info')
-  # server = WebDocBuilderWrapper.new(documentserver_path: 'https://kim.teamlab.info')
+  # server = WebDocBuilderWrapper.new(documentserver_path: 'https://doc-linux.teamlab.info')
+  server = WebDocBuilderWrapper.new(documentserver_path: 'https://kim.teamlab.info')
   # server = WebDocBuilderWrapper.new(documentserver_path: 'https://gus.qa-onlyoffice.net')
   # server = WebDocBuilderWrapper.new(documentserver_path: 'https://saul.teamlab.info')
   ENV['WEB_BUILDER_URL'] = server.uri
